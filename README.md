@@ -50,25 +50,10 @@ All evaluations are validated by a deterministic mathematical oracle based on th
 
 ## Installation
 
-### Step 1: Clone this repository and axplorer
+### Step 1: Prepare the repository
 
-```bash
-# Clone C4-Bench
-git clone https://github.com/your-org/c4bench.git
-cd c4bench
-
-# Clone axplorer as a sibling (do NOT modify axplorer files)
-cd ..
-git clone https://github.com/AxiomMath/axplorer.git
-cd c4bench
-```
-
-Your directory layout should look like:
-```
-parent_dir/
-├── axplorer/          ← upstream repo (read-only)
-└── c4bench/           ← this repository
-```
+This repository now includes an integrated Axplorer training pipeline under `axplorer_src/`.
+If you have already cloned `AxiomMath/axplorer` into `axplorer/`, you can keep it for reference, but the integrated code is available locally without requiring a separate sibling checkout.
 
 ### Step 2: Create and activate the conda environment
 
@@ -109,6 +94,7 @@ c4bench/
 ├── utils.py                   # Graph utilities, parsing, validation
 ├── metrics.py                 # ECE, HR, SR, FRR implementations
 ├── run_dryrun.py              # Safe dry-run with mock responses
+├── axplorer_src/              # Integrated Axplorer training and environment package
 │
 ├── benchmark_data/            # Generated datasets (created at runtime)
 │   ├── perfect/               # C4-free graphs (Task 1: label=NO)
@@ -151,6 +137,28 @@ Expected output:
   - Output parsing: PASSED
   - Metrics computation: PASSED
 ```
+
+---
+
+## Axplorer Training Integration
+
+This repository now includes the Axplorer training pipeline as a local package under `axplorer_src/`.
+You can run Axplorer directly from the repo without requiring a separate sibling checkout.
+
+### Run the integrated Axplorer trainer
+
+```bash
+python -m axplorer_src.train \
+    --env_name square \
+    --exp_name square_exp \
+    --N 30 \
+    --encoding_tokens single_integer \
+    --max_len 100 \
+    --temperature 0.6 \
+    --inc_temp 0.1
+```
+
+If you prefer, the original cloned repository is still available under `axplorer/` for reference.
 
 ---
 
